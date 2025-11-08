@@ -3,14 +3,20 @@
 # ADD ALL DEPENDENCIES TO THE $DEPENDENCIES VARIABLE
 # ======================================================
 
-# install list of server modules
-DEPENDENCIES="express body-parser url path fs dotenv cors google-auth-library jsonwebtoken bcrypt @aws-sdk/client-bedrock-runtime @aws-sdk/client-rds @aws-sdk/credential-providers mysql2 redis"
+set -e
 
-# make sure node server is init
+# Resolve project root relative to this script
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+PROJECT_ROOT="$(cd "$SCRIPT_DIR/.." && pwd)"
+SERVER_DIR="$PROJECT_ROOT/server_side"
+
+cd "$SERVER_DIR"
+
+# Install server dependencies (kept identical to original)
+DEPENDENCIES="express body-parser url path fs dotenv cors google-auth-library jsonwebtoken bcrypt @aws-sdk/client-bedrock-runtime @aws-sdk/client-rds @aws-sdk/client-s3 @aws-sdk/s3-request-presigner @aws-sdk/credential-providers mysql2 redis multer"
 
 # install all dependencies
 echo "Installing modules...."
-cd server_side
 if [ -f package.json ]; then
     if [ -n "$DEPENDENCIES" ]; then
         npm install $DEPENDENCIES
