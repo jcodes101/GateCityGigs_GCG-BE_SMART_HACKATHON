@@ -61,3 +61,5 @@ coverage/
 .vercel/
 .netlify/
 
+# Sensitive README with credentials and deployment info
+README_PRIVATE.md
